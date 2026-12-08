@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Cassy, With Love ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #142B40;
+    --navy-light: #203D53;
+    --teal: #246F69;
+    --teal-light: #E6F0EC;
+    --gold: #D9BD83;
+    --coral: #E58C72;
+    --cream: #F8F3E9;
+    --white: #FFFFFF;
+    --text: #52616A;
+    --border: #E8E0D2;
+}
+
+body {
+    background: var(--cream);
+    color: var(--navy);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* CONFETTI */
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* HEADER */
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--navy);
+    border-bottom: 1px solid #355064;
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cream);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    max-width: 850px;
+    margin: auto;
+    padding: 85px 25px;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(48px, 9vw, 82px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--navy);
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: clamp(29px, 5vw, 43px);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 15px 0;
+}
+
+.divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 30px 0;
+}
+
+.center {
+    text-align: center;
+}
+
+.center .divider {
+    margin: 30px auto;
+}
+
+/* HERO */
+
+.hero {
+    max-width: none;
+    min-height: 88vh;
+    padding: 100px 25px;
+    background: var(--navy);
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+}
+
+.hero h1 {
+    color: var(--cream);
+}
+
+.hero p {
+    max-width: 590px;
+    color: #D5E0E2;
+}
+
+.hero .divider {
+    background: var(--gold);
+}
+
+.hero .heart {
+    color: var(--coral);
+    font-size: 25px;
+}
+
+/* CONTENT CARDS */
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 38px;
+    box-shadow: 0 12px 35px #142B4010;
+}
+
+.achievement {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 5px 18px 18px 5px;
+    padding: 40px;
+}
+
+.achievement .eyebrow {
+    color: var(--teal);
+}
+
+.achievement .result {
+    font-size: clamp(35px, 7vw, 62px);
+    font-weight: 400;
+    color: var(--teal);
+    margin: 20px 0;
+}
+
+.achievement h2 {
+    color: var(--navy);
+}
+
+/* LETTER */
+
+.letter {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    padding: clamp(25px, 6vw, 50px);
+    line-height: 2;
+    box-shadow: 0 12px 35px #142B4010;
+    border-radius: 5px 5px 18px 18px;
+}
+
+.letter p {
+    color: #52616A;
+    margin-bottom: 20px;
+}
+
+.signature {
+    font-size: 25px;
+    color: var(--teal);
+    font-style: italic;
+    margin-top: 30px;
+}
+
+/* VOICE MESSAGE */
+
+.voice-card {
+    background: var(--teal-light);
+    border: 1px solid #D3E4DD;
+    border-radius: 20px;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.voice-icon {
+    color: var(--teal);
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.voice-card h2 {
+    font-size: 26px;
+}
+
+.voice-button {
+    display: inline-block;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 40px;
+    background: var(--teal);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+.voice-button:hover {
+    background: var(--navy);
+    transform: translateY(-3px);
+}
+
+.voice-status {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--teal);
+    margin-top: 18px;
+}
+
+/* CLOSING */
+
+.closing {
+    text-align: center;
+}
+
+.closing h2 {
+    color: var(--teal);
+    font-style: italic;
+}
+
+.closing .heart {
+    color: var(--coral);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: var(--gold);
+    text-align: center;
+    padding: 40px 15px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 10px;
+    }
+
+    section {
+        padding: 65px 22px;
+    }
+
+    .hero {
+        min-height: 85vh;
+        padding: 80px 22px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .achievement {
+        padding: 25px;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+
+    .voice-card {
+        padding: 30px 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="confetti"></div>
+
+<!--
+    AUDIO FILES
+
+    Create a folder named audio.
+    Put your two MP3 files inside it.
+
+    background-song.mp3 = Background music
+    my-message.mp3 = Your personal voice message
+-->
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="audio/background-song5.mpeg" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+<audio id="myMessage">
+    <source src="audio/my-message.ogg" type="audio/mpeg">
+</audio>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        A LITTLE SOMETHING FOR YOU
+    </div>
+
+    <nav>
+        <a href="#achievement">Your moment</a>
+        <a href="#letter">My letter</a>
+    </nav>
+
+</header>
+
+
+<!-- OPENING -->
+
+<section class="hero">
+
+    <div class="eyebrow">
+        Made with love, just for you
+    </div>
+
+    <h1>
+        Hey,<br>
+        Baby Girl.
+    </h1>
+
+    <p>
+        I know you probably have a lot on your mind
+        right now. But I wanted to remind you of
+        something important.
+
+        You are amazing, you are appreciated,
+        and I am incredibly proud of you.
+    </p>
+
+    <div class="divider"></div>
+
+    <p>
+        So take a deep breath, relax, and let me
+        remind you just how special you are.
+    </p>
+
+    <div class="heart">♥</div>
+
+</section>
+
+
+<!-- ACHIEVEMENT -->
+
+<section id="achievement" class="reveal">
+
+    <div class="eyebrow">
+        A moment worth remembering
+    </div>
+
+    <h2>
+        Cassy, look how far you've come.
+    </h2>
+
+
+    <div class="achievement">
+
+
+        <h2>
+            You and your team did it!
+        </h2>
+
+        <p>
+            Out of everyone who set out to make an
+            impact, you and your team stood among
+            the very best.
+
+            You made it to the final and came out
+            as first runners-up.
+        </p>
+
+        <p>
+            That is no ordinary achievement,
+            baby girl.
+
+            Please don't let the position you
+            didn't get overshadow the incredible
+            position you earned.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ENCOURAGEMENT -->
+
+<section class="reveal">
+
+    <div class="card">
+
+        <div class="eyebrow">
+            Something I want you to remember
+        </div>
+
+        <div class="divider"></div>
+
+        <p>
+            I know you wanted the overall win.
+            I know you and your team probably
+            imagined what it would feel like to
+            hear your names announced as the winners.
+
+            And maybe coming so close without
+            getting that top position hurts.
+        </p>
+
+        <p>
+            But please, don't allow disappointment
+            to steal the joy of what you have
+            accomplished.
+        </p>
+
+        <p>
+            You stood on that platform.
+            You presented your ideas.
+            You competed, you pushed yourselves,
+            and you finished as first runners-up.
+        </p>
+
+        <p>
+            That is evidence of ability, not failure.
+
+            The difference between first place and
+            second place does not measure the
+            difference in your intelligence,
+            potential or worth.
+        </p>
+
+        <p style="color:#246F69;font-size:22px;text-align:center">
+            You are still a star, Cassy. Always.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PERSONAL LETTER -->
+
+<section id="letter" class="reveal">
+
+    <div class="eyebrow">
+        From my heart to yours
+    </div>
+
+    <h2>
+        A little letter for my girl.
+    </h2>
+
+    <div class="letter">
+
+        <p>My sweet Cassy,</p>
+
+        <p>
+            I wish I could take away every bit of
+            disappointment you might be feeling
+            right now.
+
+            I know you wanted the overall victory,
+            and I know being so close can make the
+            result difficult to accept.
+        </p>
+
+        <p>
+            But if there is one thing I really want
+            you to do, it is to be kind to yourself.
+
+            Don't spend so much time thinking about
+            what you didn't get that you forget to
+            appreciate what you achieved.
+        </p>
+
+        <p>
+            You and your team made it to the final
+            and finished as first runners-up.
+
+            Think about that for a moment.
+
+            Your ideas were good enough to take
+            you that far. Your effort brought you
+            to a place worth celebrating.
+        </p>
+
+        <p>
+            And honestly, I am so proud of you.
+
+            Not only because of this competition,
+            but because I love seeing you try,
+            grow, learn and pursue beautiful things.
+        </p>
+
+        <p>
+            I hope you don't allow one result to
+            make you doubt yourself.
+
+            There are bigger opportunities ahead,
+            bigger rooms to enter, greater things
+            to build, and so many more reasons
+            to smile.
+        </p>
+
+        <p>
+            I wish you could see yourself through
+            my eyes for just a moment.
+
+            Maybe then you would understand why
+            I am always so happy to celebrate you.
+        </p>
+
+        <p>
+            So smile a little, baby girl.
+            Give yourself credit.
+            Celebrate your team.
+            Rest if you need to.
+
+            And when you're ready, keep going.
+        </p>
+
+        <p>
+            This is not the end of your story.
+            It is one beautiful chapter in a much
+            bigger one.
+        </p>
+
+        <p>
+            <strong>I AM SO, SO PROUD OF YOU.</strong>
+        </p>
+
+        <div class="signature">
+            Always rooting for you. ♥
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CLOSING -->
+
+<section class="closing reveal">
+
+    <h2>
+        Keep your head up,<br>
+        my superstar.
+    </h2>
+
+    <p>
+        The world hasn't seen the last of you.
+
+        I believe there are great things ahead.
+    </p>
+
+    <h2>
+        I'm proud of you, baby girl.
+        <span class="heart">♥</span>
+    </h2>
+
+    <p class="eyebrow">
+        Always remember that.
+    </p>
+
+</section>
+
+
+<footer>
+    MADE WITH LOVE, JUST FOR CASSY ♥
+</footer>
+
+
+<script>
+
+/* =================================
+   CONFETTI ON PAGE OPEN
+================================= */
+
+function launchConfetti() {
+
+    const host = document.getElementById('confetti');
+
+    const colours = [
+        '#D9BD83',
+        '#246F69',
+        '#E58C72',
+        '#142B40',
+        '#FFFFFF'
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement('span');
+
+        piece.className = 'confetti-piece';
+
+        piece.textContent =
+            Math.random() > 0.5 ? '✦' : '●';
+
+        piece.style.left = Math.random() * 100 + '%';
+
+        piece.style.color =
+            colours[Math.floor(Math.random() * colours.length)];
+
+        piece.style.fontSize =
+            (8 + Math.random() * 13) + 'px';
+
+        piece.style.animationDuration =
+            (3 + Math.random() * 3) + 's';
+
+        piece.style.animationDelay =
+            Math.random() * 2 + 's';
+
+        host.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6500);
+
+    }
+
+}
+
+launchConfetti();
+
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('visible');
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, { threshold: 0.12 });
+
+
+document.querySelectorAll('.reveal').forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+/* =================================
+   AUDIO CONTROLS
+================================= */
+
+const music = document.getElementById('backgroundMusic');
+
+const voice = document.getElementById('myMessage');
+
+const voiceButton = document.getElementById('voiceButton');
+
+const voiceStatus = document.getElementById('voiceStatus');
+
+let musicWasPlaying = false;
+
+
+/* Attempt background autoplay */
+
+music.volume = 0.25;
+
+function startBackgroundMusic() {
+
+    if (voice.paused && music.paused) {
+
+        music.play().catch(() => {
+
+            voiceStatus.textContent =
+                'Tap anywhere to start the background music.';
+
+        });
+
+    }
+
+}
+
+
+/* Browsers may require a user interaction */
+
+window.addEventListener('load', () => {
+
+    startBackgroundMusic();
+
+});
+
+document.addEventListener('click', startBackgroundMusic, {
+    once: true
+});
+
+
+/* =================================
+   PLAY PERSONAL VOICE MESSAGE
+================================= */
+
+voiceButton.addEventListener('click', async () => {
+
+    if (voice.paused) {
+
+        musicWasPlaying = !music.paused;
+
+        // Stop background music before playing voice.
+
+        music.pause();
+
+        try {
+
+            await voice.play();
+
+            voiceButton.textContent =
+                'Ⅱ Pause my message';
+
+            voiceStatus.textContent =
+                'A little reminder of how much you mean to me. ♥';
+
+        } catch (error) {
+
+            voiceStatus.textContent =
+                'Check that my-message.mp3 is in the audio folder.';
+
+        }
+
+    } else {
+
+        voice.pause();
+
+        voiceButton.textContent =
+            '♥ Continue my message';
+
+    }
+
+});
+
+
+/* Resume background music when voice ends */
+
+voice.addEventListener('ended', () => {
+
+    voiceButton.textContent =
+        '♥ Click to hear my message again';
+
+    if (musicWasPlaying) {
+
+        music.play().catch(() => {});
+
+    }
+
+});
+
+
+/* Resume music if voice is manually paused */
+
+voice.addEventListener('pause', () => {
+
+    if (!voice.ended && musicWasPlaying) {
+
+        music.play().catch(() => {});
+
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>
